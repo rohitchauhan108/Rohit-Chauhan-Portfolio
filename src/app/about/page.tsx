@@ -153,15 +153,66 @@ export default function AboutUsPage() {
                   </div>
                 </div>
 
-                <div className="space-y-6">
-                  <h2 className="bio-text text-xl md:text-3xl font-extrabold text-foreground leading-tight font-heading">
-                    {bioData?.mainBio?.[0] ?? ""}
-                  </h2>
-                  <div className="bio-text space-y-5 text-secondary text-sm md:text-base leading-relaxed font-sans">
-                    {(bioData?.mainBio ?? []).slice(1).map((paragraph, index) => (
-                      <p key={index}>{paragraph}</p>
-                    ))}
-                  </div>
+                <div className="bio-text space-y-5 text-secondary text-sm md:text-base leading-relaxed font-sans">
+                  {bioData.story.map((item, index) => {
+                    if (item.type === "quote") {
+                      return (
+                        <blockquote
+                          key={index}
+                          className="border-l-2 border-accent-light bg-accent-light/[0.06] rounded-r-xl px-5 py-4 text-foreground font-heading font-semibold text-base md:text-lg leading-relaxed"
+                        >
+                          “{item.text}”
+                        </blockquote>
+                      );
+                    }
+
+                    if (item.type === "skills") {
+                      return (
+                        <p key={index}>
+                          {item.before}
+                          {item.technologies.map((technology, technologyIndex) => (
+                            <span key={technology}>
+                              <strong className="font-semibold text-accent-light">
+                                {technology}
+                              </strong>
+                              {technologyIndex < item.technologies.length - 1
+                                ? ", "
+                                : ""}
+                            </span>
+                          ))}
+                          {item.after}
+                        </p>
+                      );
+                    }
+
+                    if (item.type === "highlight") {
+                      return (
+                        <p
+                          key={index}
+                          className="font-semibold text-foreground"
+                        >
+                          {item.text}
+                        </p>
+                      );
+                    }
+
+                    if (item.type === "closing") {
+                      return (
+                        <p
+                          key={index}
+                          className="font-heading font-semibold text-foreground"
+                        >
+                          {item.lines.map((line) => (
+                            <span key={line} className="block">
+                              {line}
+                            </span>
+                          ))}
+                        </p>
+                      );
+                    }
+
+                    return <p key={index}>{item.text}</p>;
+                  })}
                 </div>
               </div>
             </div>

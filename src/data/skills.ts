@@ -33,8 +33,9 @@ export const skillsData = [
   },
   {
     category: "CMS & TOOLS",
-    description: "Expertise in CMS platforms and plugin management.",
+    description: "Building websites with CMS platforms and managing their plugins.",
     skills: [
+      { name: "Shopify Website Development", level: 85 },
       { name: "WordPress / Elementor", level: 95 },
       { name: "Forminator / Smush", level: 90 },
       { name: "Plugin Management", level: 90 },
@@ -66,5 +67,5 @@ export const skillsData = [
 export const skillsSummary = [
   { category: "FRONTEND", items: ["Next.js", "React.js", "Redux Toolkit", "Tailwind CSS", "Bootstrap 5", "JavaScript"] },
   { category: "BACKEND", items: ["Node.js", "Express.js", "MongoDB", "MySQL", "Prisma", "REST API", "PHP"] },
-  { category: "TOOLS & CMS", items: ["WordPress", "Git", "Postman", "Cloudinary", "cPanel", "hPanel"] },
+  { category: "TOOLS & CMS", items: ["WordPress", "Shopify", "Git", "Postman", "Cloudinary", "cPanel", "hPanel"] },
 ];
