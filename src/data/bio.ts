@@ -208,17 +208,17 @@ export const bioData = {
       image:
         "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=2073&auto=format&fit=crop",
     },
-    {
-      title: "Quantum Wellness USA",
-      url: "https://quantumwellnessusa.vercel.app/",
-      category: "Full Stack Web App",
-      tech: ["Next.js", "Node.js", "MongoDB", "Tailwind"],
+   
+     {
+      title: "Furr Velvet Sphynx",
+      url: "https://furrvelvetsphynx.com.au/",
+      category: "WordPress Website",
+      tech: ["WordPress", "PHP", "CSS"],
       description:
-        "A health and wellness platform with integrated appointment scheduling and client management systems.",
+        "A WordPress website for a Sphynx cattery, highlighting health-focused breeding, its cats and kittens, and how to enquire.",
       image:
-        "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=2070&auto=format&fit=crop",
+        "https://furrvelvetsphynx.com.au/wp-content/uploads/2026/11/favicon.png",
     },
-
     {
       title: "Architylez",
       url: "https://architylez.vercel.app/",
@@ -312,5 +312,6 @@ export const bioData = {
       image:
         "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop",
     },
+   
   ],
 };
