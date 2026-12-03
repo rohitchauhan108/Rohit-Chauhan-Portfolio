@@ -107,14 +107,36 @@ export default function Sidebar() {
                     key={link.name}
                     href={link.path} 
                     onClick={() => setIsOpen(false)}
-                    className={`flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-300 tracking-[0.15em] uppercase font-heading font-bold text-sm ${
+                    className={`group relative flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-300 tracking-[0.15em] uppercase font-heading font-bold text-sm overflow-hidden ${
                       isActive 
-                        ? 'bg-accent-light/10 text-accent-light border border-accent-light/20 shadow-lg shadow-accent-light/5' 
+                        ? 'text-accent-light border border-accent-light/30 shadow-lg shadow-accent-light/10' 
                         : 'text-secondary hover:bg-white/5 hover:text-foreground border border-transparent'
                     }`}
                   >
-                    <Icon className={`w-4.5 h-4.5 ${isActive ? '' : 'opacity-60'}`} />
-                    {link.name}
+                    {/* Active gradient background */}
+                    {isActive && (
+                      <motion.span
+                        layoutId="mobile-nav-active-bg"
+                        className="absolute inset-0 bg-gradient-to-r from-accent-light/20 via-accent-light/10 to-transparent"
+                        transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                      />
+                    )}
+                    {/* Active glowing left bar */}
+                    {isActive && (
+                      <motion.span
+                        layoutId="mobile-nav-active-bar"
+                        className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-8 rounded-r-full bg-accent-light shadow-[0_0_12px_2px_rgba(255,107,61,0.6)]"
+                      />
+                    )}
+                    <div className={`relative z-10 flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-300 ${
+                      isActive ? 'bg-accent-light/20' : 'bg-white/[0.03] group-hover:bg-white/[0.06]'
+                    }`}>
+                      <Icon className={`w-4.5 h-4.5 transition-all duration-300 ${isActive ? 'scale-110' : 'opacity-60 group-hover:opacity-100 group-hover:scale-110'}`} />
+                    </div>
+                    <span className="relative z-10">{link.name}</span>
+                    {isActive && (
+                      <span className="relative z-10 ml-auto w-1.5 h-1.5 rounded-full bg-accent-light shadow-[0_0_8px_2px_rgba(255,107,61,0.7)] animate-pulse" />
+                    )}
                   </Link>
                 );
               })}
@@ -242,27 +264,41 @@ export default function Sidebar() {
                     <Link 
                       key={link.name}
                       href={link.path} 
-                      className={`group relative flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-300 tracking-[0.15em] uppercase font-heading font-bold text-xs ${
+                      onClick={() => setIsDesktopOpen(false)}
+                      className={`group relative flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-300 tracking-[0.15em] uppercase font-heading font-bold text-xs overflow-hidden ${
                         isActive 
-                          ? 'bg-accent-light/10 text-accent-light border border-accent-light/20 shadow-lg shadow-accent-light/5' 
+                          ? 'text-accent-light border border-accent-light/30 shadow-lg shadow-accent-light/10' 
                           : 'text-secondary hover:bg-white/[0.03] hover:text-foreground border border-transparent hover:border-theme'
                       }`}
                       data-cursor-hover
                     >
+                      {/* Active gradient background */}
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-active-bg"
+                          className="absolute inset-0 bg-gradient-to-r from-accent-light/20 via-accent-light/10 to-transparent"
+                          transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                        />
+                      )}
+                      {/* Active glowing left bar */}
                       {isActive && (
                         <motion.span
                           layoutId="nav-active-bar"
-                          className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 rounded-r-full bg-accent-light"
+                          className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-8 rounded-r-full bg-accent-light shadow-[0_0_12px_2px_rgba(255,107,61,0.6)]"
                         />
                       )}
-                      <div className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-300 ${
-                        isActive ? 'bg-accent-light/15' : 'bg-white/[0.03] group-hover:bg-white/[0.06]'
+                      <div className={`relative z-10 flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-300 ${
+                        isActive ? 'bg-accent-light/20' : 'bg-white/[0.03] group-hover:bg-white/[0.06]'
                       }`}>
                         <Icon className={`w-4 h-4 transition-all duration-300 ${isActive ? 'scale-110' : 'opacity-60 group-hover:opacity-100 group-hover:scale-110'}`} />
                       </div>
-                      <span className="relative">
+                      <span className="relative z-10">
                         {link.name}
                       </span>
+                      {/* Active trailing dot */}
+                      {isActive && (
+                        <span className="relative z-10 ml-auto w-1.5 h-1.5 rounded-full bg-accent-light shadow-[0_0_8px_2px_rgba(255,107,61,0.7)] animate-pulse" />
+                      )}
                     </Link>
                   );
                 })}
