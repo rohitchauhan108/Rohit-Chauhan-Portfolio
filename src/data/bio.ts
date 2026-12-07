@@ -110,6 +110,16 @@ export const bioData = {
         "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2070&auto=format&fit=crop",
     },
     {
+      title: "YAARO KII MEHFIL",
+      url: "https://rohit-ke-yaar.vercel.app/",
+      category: "HTML, CSS & JavaScript Website",
+      tech: ["HTML", "CSS", "JavaScript"],
+      description:
+        "A website for YAARO KII MEHFIL, built with HTML, CSS, and JavaScript.",
+      image:
+        "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=2070&auto=format&fit=crop",
+    },
+    {
       title: "Health Express Ambulette",
       url: "https://health-express-rho.vercel.app/",
       category: "Static Next.js Website",
