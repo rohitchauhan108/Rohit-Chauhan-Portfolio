@@ -119,15 +119,7 @@ export const bioData = {
       image:
         "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=2070&auto=format&fit=crop",
     },
-    {
-      title: "Health Express Ambulette",
-      url: "https://health-express-rho.vercel.app/",
-      category: "Static Next.js Website",
-      tech: ["Next.js", "React", "CSS"],
-      description: "A static Next.js website for Health Express Ambulette.",
-      image:
-        "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop",
-    },
+
      {
       title: "ViksLabs",
       url: "https://vikslabs.vercel.app/",
