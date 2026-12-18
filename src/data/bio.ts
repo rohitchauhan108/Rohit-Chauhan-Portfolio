@@ -88,6 +88,16 @@ export const bioData = {
     github: "https://github.com/rohitchauhan108",
   },
   projects: [
+      {
+          title: "Careland Home Care",
+          url: "https://careland-hc.vercel.app/",
+          category: "Next.js Website",
+          tech: ["Next.js", "React", "TypeScript"],
+          description:
+            "A home care website for families in Southeast Michigan, showcasing non-medical care services, payment options, and a request-care consultation.",
+          image:
+            "https://careland-hc.vercel.app/_next/image?url=%2Fimages%2Fcare-companionship.jpg&w=3840&q=75",
+        },
     {
       title: "SMDU",
       url: "https://smdu.vercel.app/",
@@ -314,6 +324,6 @@ export const bioData = {
       image:
         "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop",
     },
-   
+      
   ],
 };
